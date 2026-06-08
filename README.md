@@ -2,6 +2,8 @@
 
 This repo provisions a simple end-to-end path for serving an AKS workload through Azure Application Gateway and Azure Front Door Premium.
 
+The design uses Application Gateway as the region-level ingress tier in front of the AKS service, so Azure Front Door can terminate at a regional gateway while the downstream path into the cluster stays on private IP space.
+
 The deployed request path is:
 
 `Client -> Azure Front Door Premium -> Private Link -> Application Gateway -> AKS internal LoadBalancer service -> demoapp pods`
@@ -63,6 +65,8 @@ On the backend side, Application Gateway forwards to the AKS service IP exposed 
 - `service.beta.kubernetes.io/azure-load-balancer-ipv4: "10.40.2.10"`
 
 That means the `demoapp` service is reachable privately inside the VNet, while external client traffic enters through Azure Front Door.
+
+Taken together, this means the traffic path from Azure Front Door to Application Gateway and from Application Gateway to the AKS service remains private end to end. In this repo, Application Gateway is the regional control point for ingress into the cluster, which makes the pattern suitable for regional-level management of cluster traffic behind a single gateway tier.
 
 ## Notes on Private Link Service and Origins
 
