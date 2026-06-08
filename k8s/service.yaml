@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: demoapp
+  annotations:
+    service.beta.kubernetes.io/azure-load-balancer-internal: "true"
+    service.beta.kubernetes.io/azure-load-balancer-internal-subnet: "aksapps"
+    service.beta.kubernetes.io/azure-load-balancer-ipv4: "10.40.2.10"
+spec:
+  type: LoadBalancer
+  selector:
+    app: demoapp
+  ports:
+    - port: 80
+      targetPort: 80
