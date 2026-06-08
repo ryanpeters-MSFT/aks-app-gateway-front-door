@@ -6,7 +6,7 @@ The deployed request path is:
 
 `Client -> Azure Front Door Premium -> Private Link -> Application Gateway -> AKS internal LoadBalancer service -> demoapp pods`
 
-The main deployment script is `setup.ps1`. It creates:
+The main deployment script is [setup.ps1](setup.ps1). It creates:
 
 - An AKS cluster on Azure CNI in an existing VNet layout
 - A `demoapp` deployment with two replicas
@@ -17,11 +17,11 @@ The main deployment script is `setup.ps1`. It creates:
 
 ## Repo Contents
 
-- `setup.ps1`: deploys the full environment.
-- `k8s/deployment.yaml`: deploys the sample app (`mcr.microsoft.com/azuredocs/aks-helloworld:v1`).
-- `k8s/service.yaml`: creates the private AKS internal load balancer service for `demoapp`.
-- `test-curl.ps1`: resolves the Azure Front Door default hostname, prints it, and runs a verbose public `curl.exe` request against the Front Door endpoint.
-- `show-targets.ps1`: prints the live addresses and names used by the deployment, including the Front Door FQDN, origin IP, connectivity type, Application Gateway IPs, backend pool target IPs, and the AKS `demoapp` service IP.
+- [setup.ps1](setup.ps1): deploys the full environment.
+- [k8s/deployment.yaml](k8s/deployment.yaml): deploys the sample app (`mcr.microsoft.com/azuredocs/aks-helloworld:v1`).
+- [k8s/service.yaml](k8s/service.yaml): creates the private AKS internal load balancer service for `demoapp`.
+- [test-curl.ps1](test-curl.ps1): resolves the Azure Front Door default hostname, prints it, and runs a verbose public `curl.exe` request against the Front Door endpoint.
+- [show-targets.ps1](show-targets.ps1): prints the live addresses and names used by the deployment, including the Front Door FQDN, origin IP, connectivity type, Application Gateway IPs, backend pool target IPs, and the AKS `demoapp` service IP.
 
 ## Prerequisites
 
@@ -51,7 +51,7 @@ The private part of the design is the Azure Front Door to origin connection, not
 
 Microsoft documents that Azure Front Door Premium can use Private Link to connect to supported origins, including Application Gateway and internal load balancers used by services such as AKS. When Private Link is enabled for an origin, Azure Front Door creates a managed private endpoint request that must be approved before traffic can flow privately. After approval, traffic from Front Door to the origin stays on the Microsoft backbone instead of requiring the origin to be publicly reachable.
 
-In this repo, the origin is Application Gateway. Application Gateway Private Link is enabled on a frontend IP configuration, and Azure Front Door is configured to use that private origin path. The `show-targets.ps1` helper reports this as:
+In this repo, the origin is Application Gateway. Application Gateway Private Link is enabled on a frontend IP configuration, and Azure Front Door is configured to use that private origin path. The [show-targets.ps1](show-targets.ps1) helper reports this as:
 
 ```text
 AFD to AGW connectivity: Private Link
@@ -124,17 +124,7 @@ This validates the public client entry point. It does not directly probe the pri
 
 ## Microsoft Learn References
 
-- Azure Front Door Private Link overview: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
-- Azure Front Door Premium to Application Gateway with Private Link: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-enable-private-link-application-gateway
-- Application Gateway Private Link overview: https://learn.microsoft.com/en-us/azure/application-gateway/private-link
-- AKS internal load balancer services: https://learn.microsoft.com/en-us/azure/aks/internal-lb
-
-## Accuracy Notes
-
-This README is aligned to the current repo implementation and cross-checked against Microsoft Learn guidance for:
-
-- Azure Front Door Premium private origins
-- Application Gateway Private Link
-- AKS internal load balancer services
-
-One important scope boundary from Microsoft documentation: Azure Front Door Private Link secures Front Door to origin traffic. It does not make the client-to-Front Door hop private. Client requests still reach Azure Front Door over its public endpoint unless you add a separate client-side network control design.
+- [Azure Front Door Private Link overview](https://learn.microsoft.com/en-us/azure/frontdoor/private-link)
+- [Azure Front Door Premium to Application Gateway with Private Link](https://learn.microsoft.com/en-us/azure/frontdoor/how-to-enable-private-link-application-gateway)
+- [Application Gateway Private Link overview](https://learn.microsoft.com/en-us/azure/application-gateway/private-link)
+- [AKS internal load balancer services](https://learn.microsoft.com/en-us/azure/aks/internal-lb)
